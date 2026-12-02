@@ -6,7 +6,10 @@
   <aside class="sidebar" id="sidebar">
     <a class="sidebar-brand" href="{% url 'admin_dashboard' %}">
       <img src="{% static 'img/tesda-logo.png' %}" alt="TESDA logo">
-      <strong>TESDA</strong><span>Lucena City</span>
+      <div style="display: flex; flex-direction: column; line-height: 1.2;">
+        <strong>TESDA</strong>
+        <span style="white-space: nowrap;">Lucena City</span>
+      </div>
     </a>
     <nav aria-label="Admin">
       <a href="{% url 'admin_dashboard' %}" class="{% if active == 'dashboard' %}active{% endif %}"><i class="bi bi-house-door"></i> Dashboard</a>
