@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}My Enrollment{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title"><h1>My Enrollments</h1><p class="muted">You can join several courses as long as their schedules do not overlap.</p></div>
+  {% for enrollment in enrollments %}
+  <section class="panel enroll-panel">
+    {% include 'user/_enrollment_summary.html' %}
+    <div class="actions">
+      <button type="button" class="btn btn-soft" data-course
+        data-course-name="{{ enrollment.batch.course.name }}"
+        data-course-nc="{{ enrollment.batch.course.nc_level }}"
+        data-course-provider="{{ enrollment.batch.course.provider }}"
+        data-course-hours="{{ enrollment.batch.course.duration_hours }}"><i class="bi bi-book"></i> Course information</button>
+      <form method="post" action="{% url 'withdraw' enrollment.pk %}" data-confirm data-confirm-title="Withdraw enrollment"
+            data-confirm-message="Withdraw from {{ enrollment.batch.course.name }} (batch {{ enrollment.batch.batch_no }})? Your slot will be released to other applicants.">
+        {% csrf_token %}<button class="btn btn-outline" type="submit"><i class="bi bi-box-arrow-left"></i> Withdraw</button>
+      </form>
+    </div>
+  </section>
+  {% empty %}
+  <section class="panel">
+    <p class="empty">You have no active enrollment.<br><a class="btn btn-primary btn-sm" style="margin-top:.8rem" href="{% url 'courses' %}">Browse courses</a></p>
+  </section>
+  {% endfor %}
+
+  {% if history %}
+  <h2 style="margin-top:2rem">History</h2>
+  <div class="table-wrap"><table class="data">
+    <thead><tr><th>Course</th><th>Batch</th><th>Center</th><th>Date</th><th>Status</th></tr></thead>
+    <tbody>{% for e in history %}
+      <tr><td>{{ e.batch.course.full_name }}</td><td>{{ e.batch.batch_no }}</td><td>{{ e.batch.center.name }}</td>
+          <td>{{ e.enrolled_on|date:"M d, Y" }}</td><td><span class="chip chip-{{ e.status }}">{{ e.get_status_display }}</span></td></tr>
+    {% endfor %}</tbody>
+  </table></div>
+  {% endif %}
+</div>
+{% endblock %}

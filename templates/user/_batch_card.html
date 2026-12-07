@@ -1,0 +1,23 @@
+<article class="card batch-card">
+  <div>
+    <h3>{{ b.course.full_name }} <span class="chip chip-{{ b.status }}">{{ b.get_status_display }}</span></h3>
+    <ul>
+      <li><i class="bi bi-tag-fill"></i>Batch {{ b.batch_no }}</li>
+      <li><i class="bi bi-calendar3"></i>{{ b.schedule_label }}</li>
+      <li><i class="bi bi-geo-alt"></i>{{ b.center.name }}</li>
+      <li><i class="bi bi-people"></i>{{ b.slots_left }} of {{ b.slots }} slots left</li>
+    </ul>
+    {% if b.block_reason and not b.is_mine %}<p class="batch-note"><i class="bi bi-info-circle"></i> {{ b.block_reason }}</p>{% endif %}
+  </div>
+  <form method="post" action="{% url 'enroll' b.pk %}" data-confirm data-confirm-title="Confirm Action"
+        data-confirm-message="Do you want to enroll in {{ b.course.name }} (batch {{ b.batch_no }})?">
+    {% csrf_token %}
+    {% if b.is_mine %}
+    <button class="btn btn-soft" type="button" disabled><i class="bi bi-check-circle"></i> Already enrolled</button>
+    {% elif b.block_reason %}
+    <button class="btn btn-primary" type="button" disabled title="{{ b.block_reason }}">Unavailable</button>
+    {% else %}
+    <button class="btn btn-primary" type="submit">Enroll</button>
+    {% endif %}
+  </form>
+</article>

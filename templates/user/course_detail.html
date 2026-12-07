@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}{{ course.name }}{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title">
+    {% if course.image %}<img class="course-hero" src="{{ course.image.url }}" alt="{{ course.name }}">{% else %}<div class="course-banner hero" style="--hue: {{ course.hue }}" aria-hidden="true"><i class="bi {{ course.icon }}"></i></div>{% endif %}
+    <h1>{{ course.full_name }}</h1>
+    <p class="muted">{{ course.category }} · {{ course.duration_hours }} training hours</p>
+    {% if course.description %}<p>{{ course.description }}</p>{% endif %}
+    <button type="button" class="btn btn-soft btn-sm" data-course
+      data-course-name="{{ course.name }}" data-course-nc="{{ course.nc_level }}"
+      data-course-provider="{{ course.provider }}" data-course-hours="{{ course.duration_hours }}"><i class="bi bi-book"></i> Course information</button>
+  </div>
+  {% if auto_batch %}
+  <section class="panel auto-batch">
+    <div>
+      <h3><i class="bi bi-magic"></i> Let the system choose a batch</h3>
+      <p class="muted">We place you in the earliest open batch of this course that has room and does not clash with your other courses.</p>
+    </div>
+    <form method="post" action="{% url 'enroll_auto' course.pk %}" data-confirm data-confirm-title="Automatic batch"
+          data-confirm-message="Enroll in {{ course.name }} and let the system pick the earliest suitable batch?">
+      {% csrf_token %}<button class="btn btn-primary" type="submit">Auto-assign me</button>
+    </form>
+  </section>
+  {% endif %}
+  {% if choices %}
+  <section class="panel choose-batch">
+    <h3><i class="bi bi-list-check"></i> Choose your batch</h3>
+    <form method="post" action="{% url 'enroll_choose' course.pk %}" class="choose-form" data-confirm
+          data-confirm-title="Confirm enrollment" data-confirm-message="Enroll in {{ course.name }} with the batch you selected?">
+      {% csrf_token %}
+      <select class="input select" name="batch" required aria-label="Batch"
+        onchange="this.form.dataset.confirmMessage = 'Enroll in {{ course.name|escapejs }} using batch: ' + this.options[this.selectedIndex].text + '?'">
+        <option value="">Select a batch…</option>
+        {% for b in choices %}<option value="{{ b.pk }}">{{ b.batch_no }} · {{ b.center.name }} · {{ b.schedule_label }} · {{ b.slots_left }} slots left</option>{% endfor %}
+      </select>
+      <button class="btn btn-primary" type="submit">Enroll in selected batch</button>
+    </form>
+  </section>
+  {% endif %}
+  <h2>All batches</h2>
+  <div class="stack" style="margin-top:.8rem">
+    {% for b in batches %}{% include 'user/_batch_card.html' %}{% empty %}
+    <p class="empty">No batches are scheduled for this course yet.</p>{% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends 'manage/base.html' %}
+{% block title %}Comments{% endblock %}
+{% block admin_content %}
+<div class="page-head">
+  <div><h1>Comments</h1><p>{{ post.get_kind_display }}: {{ post.title }}</p></div>
+  <a class="btn btn-soft" href="{% url 'manage_announcements' %}"><i class="bi bi-arrow-left"></i> Back to announcements</a>
+</div>
+<section class="panel">
+  <p><strong>{{ post.title }}</strong> · <span class="chip">{{ post.audience }}</span></p>
+  <p class="muted">{{ post.body|linebreaksbr }}</p>
+  <small class="muted">Posted {{ post.created_at|date:"M d, Y" }}{% if post.author %} by {{ post.author.full_display_name }}{% endif %}{% if not post.comments_enabled %} · Comments are turned off for applicants{% endif %}</small>
+</section>
+<section class="panel" style="margin-top:1rem">
+  <h2>{{ comments|length }} comment{{ comments|length|pluralize }}</h2>
+  {% for c in comments %}
+  <div class="comment">
+    <div class="comment-head">
+      <strong>{{ c.user.full_display_name }}</strong>
+      {% if not c.user.is_applicant %}<span class="chip chip-{{ c.user.role_label|slugify }}">{{ c.user.role_label }}</span>{% endif %}
+      <time class="muted" datetime="{{ c.created_at|date:'c' }}">{{ c.created_at|date:"M d, Y g:i A" }}</time>
+      <form method="post" action="{% url 'manage_comment_delete' c.pk %}" data-confirm data-confirm-title="Remove comment" data-confirm-message="Remove this comment permanently?" style="margin-left:auto">
+        {% csrf_token %}<button class="icon-btn" type="submit" aria-label="Remove comment" title="Remove"><i class="bi bi-trash"></i></button>
+      </form>
+    </div>
+    <p>{{ c.body|linebreaksbr }}</p>
+  </div>
+  {% empty %}<p class="empty">No comments yet.</p>{% endfor %}
+</section>
+<form method="post" class="form-card stack" style="margin-top:1rem" novalidate>
+  {% csrf_token %}
+  <h3 style="margin:0">Reply</h3>
+  {{ form.body }}{{ form.body.errors }}
+  <div class="actions"><button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Post reply</button></div>
+</form>
+{% endblock %}

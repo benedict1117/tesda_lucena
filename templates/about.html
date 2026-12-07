@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+{% block content %}
+<div class="container">
+  <section class="about-hero">
+    <p class="tagline">About us</p>
+    <h1>One place to find, compare and enroll in TESDA training</h1>
+    <p class="muted">The {{ site.system_name }} helps applicants in Lucena City and nearby towns see which TESDA courses are open, where they are held and when they start, so that no one has to visit several offices just to ask about a slot.</p>
+  </section>
+
+  <section class="about-section">
+    <h2>Our purpose</h2>
+    <p>TESDA training changes lives, but information about batches is often scattered. This portal keeps course availability, schedules and training centers in one reliable, always-current place, and lets applicants reserve a slot online.</p>
+  </section>
+
+  <section class="about-section">
+    <h2>What the portal offers</h2>
+    <div class="grid-3">
+      <article class="card feature"><span class="ico big"><i class="bi bi-book"></i></span><h3>Course catalog</h3><p class="muted">Browse every course by category, with descriptions, NC level, duration and the batches that are open.</p></article>
+      <article class="card feature"><span class="ico big"><i class="bi bi-pin-map"></i></span><h3>Training centers map</h3><p class="muted">See where each center is, how to contact it and which courses it offers.</p></article>
+      <article class="card feature"><span class="ico big"><i class="bi bi-calendar3"></i></span><h3>Live calendar</h3><p class="muted">Check start dates, end dates and enrollment deadlines in a calendar that updates the moment a batch changes.</p></article>
+      <article class="card feature"><span class="ico big"><i class="bi bi-clipboard-check"></i></span><h3>Online enrollment</h3><p class="muted">Choose your batch (or let the system choose), enroll in several courses and withdraw when your plans change.</p></article>
+      <article class="card feature"><span class="ico big"><i class="bi bi-bell"></i></span><h3>Notifications</h3><p class="muted">Get enrollment updates, schedule changes and announcements from your own training center.</p></article>
+      <article class="card feature"><span class="ico big"><i class="bi bi-shield-check"></i></span><h3>Secure accounts</h3><p class="muted">Sign in with your email or mobile number and recover your password with a one-time code.</p></article>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <h2>How it benefits applicants</h2>
+    <ul class="benefits">
+      <li><i class="bi bi-check-circle-fill"></i> <span><strong>Save time and travel.</strong> Check open slots from home before going to a center.</span></li>
+      <li><i class="bi bi-check-circle-fill"></i> <span><strong>Never double-book.</strong> The system blocks full, closed and overlapping batches for you.</span></li>
+      <li><i class="bi bi-check-circle-fill"></i> <span><strong>Stay informed.</strong> Schedule changes and announcements reach you as notifications.</span></li>
+      <li><i class="bi bi-check-circle-fill"></i> <span><strong>Plan with confidence.</strong> See deadlines and class days on one calendar.</span></li>
+      <li><i class="bi bi-check-circle-fill"></i> <span><strong>Stay flexible.</strong> Withdraw from a batch and your slot goes to the next applicant.</span></li>
+    </ul>
+  </section>
+
+  <div class="dash-grid" style="margin-bottom:3rem">
+    <section class="faq">
+      <h2>Frequently asked questions</h2>
+      <details><summary>Who can enroll?</summary><p class="muted">Anyone who creates an account and meets the requirements of the course.</p></details>
+      <details><summary>Can I take more than one course?</summary><p class="muted">Yes, as long as the class schedules do not overlap.</p></details>
+      <details><summary>How do I know my enrollment is confirmed?</summary><p class="muted">You will get a notification, and your enrollment status changes from Awaiting to Enrolled.</p></details>
+      <details><summary>Can I withdraw from a course?</summary><p class="muted">Yes. Open My Enrollment and choose Withdraw. Your slot is released for other applicants.</p></details>
+      <details><summary>I forgot my password. What now?</summary><p class="muted">Use &ldquo;Forgot password?&rdquo; on the login page. We send a 6-digit code to your email or mobile number.</p></details>
+      <details><summary>What should I bring on the first day?</summary><p class="muted">A valid ID and your enrollment form.</p></details>
+    </section>
+    <aside class="panel assist">
+      <h2>Ready to enroll?</h2>
+      <p>Log in or create an account to see available batches.</p>
+      <a class="btn btn-primary" href="{% url 'batches' %}">Check batch availability</a>
+      <p class="muted" style="margin-top:1rem"><i class="bi bi-envelope"></i> {{ site.contact_email }}</p>
+    </aside>
+  </div>
+</div>
+{% endblock %}

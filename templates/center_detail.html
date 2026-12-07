@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ center.name }}{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<div class="container">
+  <p style="margin-top:1.5rem"><a href="{% url 'training_centers' %}"><i class="bi bi-arrow-left"></i> All training centers</a></p>
+  <section class="center-hero">
+    {% if center.image %}<img class="center-hero-img" src="{{ center.image.url }}" alt="{{ center.name }}">
+    {% else %}<div class="center-hero-img placeholder"><i class="bi bi-bank2"></i></div>{% endif %}
+    <div>
+      <h1>{{ center.name }}</h1>
+      <ul class="info-list">
+        <li><i class="bi bi-geo-alt"></i> {{ center.address }}</li>
+        {% if center.contact %}<li><i class="bi bi-telephone"></i> {{ center.contact }}</li>{% endif %}
+        {% if center.website_url %}<li><i class="bi bi-globe2"></i> <a href="{{ center.website_url }}" target="_blank" rel="noopener noreferrer">{{ center.website_url }}</a></li>{% endif %}
+        {% if center.programs_offered %}<li><i class="bi bi-mortarboard"></i> {{ center.programs_offered }}</li>{% endif %}
+      </ul>
+      {% if center.description %}<p>{{ center.description|linebreaksbr }}</p>{% endif %}
+    </div>
+  </section>
+
+  {% if map_data %}
+  <section class="detail-section">
+    <h2>Location</h2>
+    <div id="centers-map" class="leaflet-box" role="region" aria-label="Map showing {{ center.name }}"></div>
+    <p class="muted small"><a href="https://www.openstreetmap.org/?mlat={{ center.latitude }}&amp;mlon={{ center.longitude }}#map=17/{{ center.latitude }}/{{ center.longitude }}" target="_blank" rel="noopener noreferrer">Open in OpenStreetMap</a></p>
+  </section>
+  {% endif %}
+
+  <section class="detail-section">
+    <h2>Available courses</h2>
+    <div class="grid-3">
+      {% for c in courses %}
+      <article class="card course-card">
+        {% if c.image %}<img class="course-img" src="{{ c.image.url }}" alt="{{ c.name }}" loading="lazy">{% else %}<div class="course-banner" style="--hue: {{ c.hue }}" aria-hidden="true"><i class="bi {{ c.icon }}"></i></div>{% endif %}
+        <div class="cat-tag">{{ c.category }}</div>
+        <h3>{{ c.name }}</h3>
+        <div class="meta"><span class="chip chip-nc">{{ c.nc_level }}</span><span>{{ c.duration_hours }} hrs</span></div>
+        <a class="btn btn-primary btn-sm" href="{% url 'course_detail' c.pk %}">View batches</a>
+      </article>
+      {% empty %}<p class="empty">No courses are open for enrollment at this center right now.</p>{% endfor %}
+    </div>
+  </section>
+
+  <section class="detail-section">
+    <h2>Upcoming batches</h2>
+    {% if batches %}
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Course</th><th>Batch</th><th>Schedule</th><th>Slots left</th><th>Status</th></tr></thead>
+      <tbody>{% for b in batches %}
+        <tr><td><a href="{% url 'course_detail' b.course.pk %}">{{ b.course.full_name }}</a></td><td>{{ b.batch_no }}</td>
+            <td>{{ b.schedule_label }}</td><td>{{ b.slots_left }} / {{ b.slots }}</td>
+            <td><span class="chip chip-{{ b.status }}">{{ b.get_status_display }}</span></td></tr>
+      {% endfor %}</tbody>
+    </table></div>
+    {% else %}<p class="empty">No upcoming batches at this center.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ map_data|json_script:"centers-data" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/centers-map.js' %}"></script>
+{% endblock %}

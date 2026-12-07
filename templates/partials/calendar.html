@@ -1,0 +1,39 @@
+{# Shared calendar widget. Needs: events_url, centers, categories; `mine_toggle` shows the "My schedule" switch. #}
+<div class="calendar" data-calendar data-events-url="{{ events_url }}">
+  <div class="cal-toolbar">
+    <div class="cal-nav">
+      <button class="btn btn-soft btn-sm" type="button" data-cal-prev aria-label="Previous month"><i class="bi bi-chevron-left"></i></button>
+      <h2 data-cal-title aria-live="polite">Month</h2>
+      <button class="btn btn-soft btn-sm" type="button" data-cal-next aria-label="Next month"><i class="bi bi-chevron-right"></i></button>
+      <button class="btn btn-outline btn-sm" type="button" data-cal-today>Today</button>
+    </div>
+    <div class="cal-filters">
+      <select class="input select" data-cal-filter="center" aria-label="Training center">
+        <option value="">All training centers</option>
+        {% for c in centers %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
+      </select>
+      <select class="input select" data-cal-filter="category" aria-label="Course category">
+        <option value="">All categories</option>
+        {% for c in categories %}<option value="{{ c.pk }}">{{ c.name }}</option>{% endfor %}
+      </select>
+      {% if mine_toggle %}<label class="cal-mine"><input type="checkbox" data-cal-filter="mine" value="1"> My schedule only</label>{% endif %}
+    </div>
+  </div>
+  <div class="cal-legend" aria-hidden="true">
+    <span><i class="dot t-start"></i> Training starts</span>
+    <span><i class="dot t-end"></i> Training ends</span>
+    <span><i class="dot t-deadline"></i> Enrollment deadline</span>
+    {% if mine_toggle %}<span><i class="dot t-session"></i> My class days</span>{% endif %}
+    <span><i class="dot t-announcement"></i> Announcement event</span>
+  </div>
+  <div class="cal-status" data-cal-status role="status"></div>
+  <div class="cal-grid-wrap">
+    <div class="cal-grid" data-cal-grid role="grid"></div>
+  </div>
+  <div class="cal-modal" data-cal-modal hidden role="dialog" aria-modal="true" aria-labelledby="cal-modal-title">
+    <div class="cal-modal-card">
+      <button class="modal-close" type="button" data-cal-close aria-label="Close"><i class="bi bi-x-lg"></i></button>
+      <div data-cal-detail></div>
+    </div>
+  </div>
+</div>

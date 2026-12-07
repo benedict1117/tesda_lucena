@@ -1,0 +1,32 @@
+{% extends 'manage/base.html' %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_extra %}{% if form.latitude %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endif %}{% endblock %}
+{% block admin_content %}
+<div class="page-head"><div><h1>{{ title }}</h1></div></div>
+<form method="post" class="form-card stack" novalidate{% if form.is_multipart %} enctype="multipart/form-data"{% endif %}>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-error" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+  {% for field in form %}
+  <div class="field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+    {{ field.errors }}
+  </div>
+  {% endfor %}
+  {% if form.latitude %}
+  <div class="field">
+    <label>Pick the location on the map</label>
+    <div id="pick-map" class="leaflet-box" role="region" aria-label="Map for choosing the training center location"></div>
+    <div class="help">Click the map or drag the pin. Latitude and longitude above are filled in for you.</div>
+  </div>
+  {% endif %}
+  <div class="actions">
+    <button class="btn btn-primary" type="submit"><i class="bi bi-save"></i> Save</button>
+    <a class="btn btn-soft" href="{{ back_url }}">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}{% if form.latitude %}{% load static %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="{% static 'js/center-picker.js' %}"></script>{% endif %}{% endblock %}

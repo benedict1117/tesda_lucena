@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ a.title }}{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <p style="margin-top:1.5rem"><a href="{% url 'announcements' %}"><i class="bi bi-arrow-left"></i> All announcements</a></p>
+  <article class="card announce-full">
+    <div class="announce-meta">
+      <span class="chip {% if a.kind == 'greeting' %}chip-active{% endif %}">{{ a.get_kind_display }}</span>
+      <span class="chip chip-nc"><i class="bi bi-geo-alt"></i> {{ a.audience }}</span>
+    </div>
+    <h1>{{ a.title }}</h1>
+    <p class="notif-message">{{ a.body|linebreaksbr }}</p>
+    <small class="muted"><i class="bi bi-person"></i> Posted by {{ a.author.full_display_name|default:"TESDA" }}
+      {% if a.author and not a.author.is_applicant %}({{ a.author.role_label }}){% endif %} &middot; <i class="bi bi-calendar3"></i> {{ a.created_at|date:"F d, Y" }}{% if a.event_date %} &middot; Event date: {{ a.event_date|date:"F d, Y" }}{% endif %}</small>
+  </article>
+
+  <section class="panel" id="comments">
+    <h2><i class="bi bi-chat-dots"></i> {{ comments|length }} comment{{ comments|length|pluralize }}</h2>
+    {% for c in comments %}
+    <div class="comment">
+      <div class="comment-head">
+        <strong>{{ c.user.full_display_name }}</strong>
+        {% if not c.user.is_applicant %}<span class="chip chip-{{ c.user.role_label|slugify }}">{{ c.user.role_label }}</span>{% endif %}
+        <time class="muted" datetime="{{ c.created_at|date:'c' }}">{{ c.created_at|timesince }} ago</time>
+        {% if c.user_id == request.user.pk %}
+        <form method="post" action="{% url 'comment_delete' c.pk %}" data-confirm data-confirm-title="Delete comment" data-confirm-message="Delete your comment?" style="margin-left:auto">
+          {% csrf_token %}<button class="icon-btn" type="submit" aria-label="Delete my comment" title="Delete"><i class="bi bi-trash"></i></button></form>
+        {% endif %}
+      </div>
+      <p>{{ c.body|linebreaksbr }}</p>
+    </div>
+    {% empty %}<p class="empty">Be the first to comment.</p>{% endfor %}
+
+    {% if a.comments_enabled %}
+    <form method="post" action="{% url 'announcement_comment' a.pk %}" class="stack comment-form" novalidate>
+      {% csrf_token %}
+      {{ form.body }}{{ form.body.errors }}
+      <div class="actions"><button class="btn btn-primary" type="submit"><i class="bi bi-send"></i> Post comment</button></div>
+    </form>
+    {% else %}<p class="muted"><i class="bi bi-lock"></i> Comments are turned off for this post.</p>{% endif %}
+  </section>
+</div>
+{% endblock %}
