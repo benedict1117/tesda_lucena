@@ -16,6 +16,38 @@
   var ticket = 0;
   var lastFocus = null;
 
+  // ===== ADDED: responsive styles for desktop, tablet and phone =====
+  var PHONE = "(max-width: 640px)";
+  var style = document.createElement("style");
+  style.textContent = [
+    "[data-calendar] [data-cal-grid]{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;width:100%}",
+    "[data-calendar] .cal-dow{text-align:center;font-weight:600;font-size:.85rem;padding:6px 0}",
+    "[data-calendar] .cal-cell{display:flex;flex-direction:column;gap:3px;min-width:0;min-height:110px;padding:6px}",
+    "[data-calendar] [data-cal-grid] .cal-chip{display:block;width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:left;font-size:.75rem}",
+    "[data-calendar] :has(> [data-cal-prev]),[data-calendar] :has(> [data-cal-filter]){display:flex;flex-wrap:wrap;align-items:center;gap:8px}",
+
+    "@media (max-width:900px){",
+    "[data-calendar] .cal-cell{min-height:90px;padding:4px}",
+    "[data-calendar] [data-cal-grid] .cal-chip{font-size:.68rem;padding:2px 4px}",
+    "}",
+
+    "@media " + PHONE + "{",
+    "[data-calendar] [data-cal-grid]{gap:2px}",
+    "[data-calendar] .cal-dow{font-size:.7rem}",
+    "[data-calendar] .cal-cell{flex-direction:row;flex-wrap:wrap;align-content:flex-start;justify-content:center;min-height:52px;padding:3px}",
+    "[data-calendar] .cal-num{width:100%;text-align:center;font-size:.8rem}",
+    "[data-calendar] .cal-cell.has-events{cursor:pointer}",
+    "[data-calendar] [data-cal-grid] .cal-chip{width:8px;height:8px;min-height:0;padding:0;border-radius:50%;font-size:0;pointer-events:none}",
+    "[data-calendar] .cal-more{display:none}",
+    "[data-calendar] select{width:100%}",
+    "[data-calendar] [data-cal-modal]:not([hidden]){display:flex;align-items:flex-end;justify-content:center;padding:0}",
+    "[data-calendar] [data-cal-modal] > *{width:100%;max-width:100%;max-height:85vh;overflow-y:auto;border-radius:16px 16px 0 0}",
+    "[data-calendar] .cal-day-list .cal-chip{display:block;width:100%;min-height:44px;margin-bottom:6px;text-align:left}",
+    "}"
+  ].join("");
+  document.head.appendChild(style);
+  // ===== END ADDED =====
+
   function el(tag, cls, text) {
     var n = document.createElement(tag);
     if (cls) n.className = cls;
@@ -91,6 +123,14 @@
         more.addEventListener("click", (function (k, l) { return function () { showDay(k, l); }; })(key, list));
         cell.appendChild(more);
       }
+      // ===== ADDED: on phones, tap a day to see its events =====
+      if (list.length) {
+        cell.classList.add("has-events");
+        cell.addEventListener("click", (function (k, l) {
+          return function () { if (window.matchMedia(PHONE).matches) showDay(k, l); };
+        })(key, list));
+      }
+      // ===== END ADDED =====
       grid.appendChild(cell);
     }
   }

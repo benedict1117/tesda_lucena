@@ -17,7 +17,7 @@
       <a href="{% url 'manage_batches' %}" class="{% if active == 'batches' %}active{% endif %}"><i class="bi bi-calendar3"></i> Batches &amp; Schedules</a>
       <a href="{% url 'manage_enrollments' %}" class="{% if active == 'enrollments' %}active{% endif %}"><i class="bi bi-person-lines-fill"></i> Applicants</a>
       <a href="{% url 'manage_announcements' %}" class="{% if active == 'notifications' %}active{% endif %}"><i class="bi bi-megaphone"></i> Announcements</a>
-      <a href="{% url 'manage_calendar' %}" class="{% if active == 'calendar' %}active{% endif %}"><i class="bi bi-calendar-week"></i> Calendar</a>
+      <a href="{% url 'manage_calendar' %}" class="{% if active == 'calendar' %}active{% endif %}"><i class="bi bi-calendar-week"></i> Schedule</a>
       {% endif %}
       {% if request.user.is_admin_role %}
       <a href="{% url 'manage_courses' %}" class="{% if active == 'courses' %}active{% endif %}"><i class="bi bi-book"></i> Course Management</a>

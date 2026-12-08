@@ -9,7 +9,7 @@
     <a href="{% url 'dashboard' %}" class="{% if page == 'dashboard' %}active{% endif %}">Home</a>
     <a href="{% url 'courses' %}" class="{% if page == 'courses' or page == 'course_detail' %}active{% endif %}">Courses</a>
     <a href="{% url 'training_centers' %}" class="{% if page == 'training_centers' or page == 'center_detail' %}active{% endif %}">Training Centers</a>
-    <a href="{% url 'calendar' %}" class="{% if page == 'calendar' %}active{% endif %}">Calendar</a>
+    <a href="{% url 'calendar' %}" class="{% if page == 'calendar' %}active{% endif %}">Schedule</a>
     <a href="{% url 'announcements' %}" class="{% if page == 'announcements' or page == 'announcement_detail' %}active{% endif %}">Announcements</a>
     <a href="{% url 'about' %}" class="{% if page == 'about' %}active{% endif %}">About</a>
   </nav>

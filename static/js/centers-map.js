@@ -9,6 +9,7 @@
   var map = L.map(el, { scrollWheelZoom: false }).setView([13.9372, 121.617], 12);
   L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
+    referrerPolicy: 'strict-origin-when-cross-origin',
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
   }).addTo(map);
   map.once("focus", function () { map.scrollWheelZoom.enable(); }); // scroll the page first, zoom after a click
