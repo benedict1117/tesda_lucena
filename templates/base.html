@@ -14,7 +14,9 @@
 </head>
 <body{% block body_attrs %}{% endblock %}>
 {% block layout %}
-  {% if user.is_authenticated %}{% include 'partials/header_user.html' %}{% else %}{% include 'partials/header_guest.html' %}{% endif %}
+  {% block header %}
+    {% if user.is_authenticated %}{% include 'partials/header_user.html' %}{% else %}{% include 'partials/header_guest.html' %}{% endif %}
+  {% endblock %}
   <main>{% block content %}{% endblock %}</main>
   {% block footer %}{% include 'partials/footer.html' %}{% endblock %}
 {% endblock %}

@@ -149,6 +149,8 @@ textarea.input { resize: vertical; }
   -webkit-mask-image: radial-gradient(ellipse at 40% 45%, #000 55%, transparent 80%); mask-image: radial-gradient(ellipse at 40% 45%, #000 55%, transparent 80%); }
 .hero-tag { position: absolute; left: 12%; bottom: 10%; font-size: 1.8rem; font-weight: 800; font-style: italic; color: var(--navy-dark); transform: rotate(-6deg); margin: 0; }
 .auth-panel { max-width: 440px; width: 100%; margin: auto; padding: 2rem 1rem; text-align: center; }
+.auth-back { display: flex; align-items: center; gap: .35rem; width: fit-content; margin: 0 0 1rem; font-weight: 600; text-decoration: none; color: var(--navy-dark); }
+.auth-back:hover { text-decoration: underline; }
 .auth-panel .org { color: var(--navy); font-size: 1.15rem; }
 .org-logo { width: 150px; margin: .6rem auto 1.2rem; display: block; }
 .auth-panel .lead { text-align: left; font-weight: 500; margin-bottom: .6rem; }

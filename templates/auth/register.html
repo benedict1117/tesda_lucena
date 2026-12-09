@@ -1,9 +1,11 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Register{% endblock %}
+{% block header %}{% endblock %}
 {% block footer %}{% endblock %}
 {% block content %}
 <section class="auth-card">
+  <a class="auth-back" href="{% url 'home' %}"><i class="bi bi-arrow-left"></i> Back to home</a>
   <h2 class="org">Technical Education and Skills Development Authority</h2>
   <img class="org-logo" src="{% static 'img/tesda-logo.png' %}" alt="TESDA logo">
   <form method="post" class="stack" style="text-align:left" novalidate>
