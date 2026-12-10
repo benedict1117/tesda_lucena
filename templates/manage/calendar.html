@@ -1,8 +1,8 @@
 {% extends 'manage/base.html' %}
 {% load static %}
-{% block title %}Calendar{% endblock %}
+{% block title %}Schedule{% endblock %}
 {% block admin_content %}
-<div class="page-head"><div><h1>Calendar</h1><p>{% if request.user.is_staff_role %}Schedules and events of your training center{% else %}All batch schedules, deadlines and events{% endif %}. The calendar always shows the latest data.</p></div>
+<div class="page-head"><div><h1>Schedule</h1><p>{% if request.user.is_staff_role %}Schedules and events of your training center{% else %}All batch schedules, deadlines and events{% endif %}. The calendar always shows the latest data.</p></div>
   <a class="btn btn-primary" href="{% url 'manage_batch_add' %}"><i class="bi bi-plus-lg"></i> Add Batch</a></div>
 {% url 'calendar_events' as events_url %}
 {% include 'partials/calendar.html' with events_url=events_url mine_toggle=False %}
