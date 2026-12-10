@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Enter code{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<section class="auth-card">
+  <img class="org-logo" src="{% static 'img/tesda-logo.png' %}" alt="TESDA logo">
+  <h2 style="margin-bottom:.3rem">Enter the 6-digit code</h2>
+  <p class="muted">We sent a code to <strong>{{ hint }}</strong> (if an account matches). It is valid for 10 minutes.</p>
+  <form method="post" class="stack" style="text-align:left" novalidate>
+    {% csrf_token %}
+    <div>{{ form.code }}{{ form.code.errors }}</div>
+    <button class="btn btn-primary btn-block" type="submit">Verify code</button>
+  </form>
+  <form method="post" action="{% url 'resend_otp' %}" style="margin-top:.8rem">{% csrf_token %}
+    <button class="btn btn-soft btn-block" type="submit"><i class="bi bi-arrow-repeat"></i> Send a new code</button>
+  </form>
+  <p class="muted" style="margin-top:1rem"><a href="{% url 'forgot_password' %}">Use a different email or number</a></p>
+</section>
+{% endblock %}

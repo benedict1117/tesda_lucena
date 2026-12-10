@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title"><h1>Training Schedule</h1><p class="muted">Batch start and end dates, enrollment deadlines and events. Click anything on the calendar for details.</p></div>
+  {% url 'calendar_events' as events_url %}
+  {% include 'partials/calendar.html' with events_url=events_url mine_toggle=user.is_authenticated %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/calendar.js' %}"></script>{% endblock %}

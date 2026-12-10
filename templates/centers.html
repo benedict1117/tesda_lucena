@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Training Centers{% endblock %}
+{% block head_extra %}<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title">
+    <h1>Training Centers in Lucena</h1>
+    <p class="muted">Find a TESDA center near you. Click a pin on the map to see its details.</p>
+  </div>
+  <div class="filters">
+    <input class="input" id="center-search" type="search" placeholder="Search centers, address or course" aria-label="Search training centers">
+  </div>
+  <div class="centers-layout">
+    <div class="centers-list">
+      {% for c in centers %}
+      {% with courses=c.available_courses %}
+      <article class="card center-item" data-center-card="{{ c.pk }}">
+        {% if c.image %}<img class="center-img" src="{{ c.image.url }}" alt="{{ c.name }}" loading="lazy">
+        {% else %}<div class="center-img placeholder"><i class="bi bi-bank2"></i></div>{% endif %}
+        <div class="center-body">
+          <h3>{{ c.name }}</h3>
+          <p class="muted"><i class="bi bi-geo-alt"></i> {{ c.address }}</p>
+          {% if c.contact %}<p class="muted"><i class="bi bi-telephone"></i> {{ c.contact }}</p>{% endif %}
+          {% if c.website_url %}<p><i class="bi bi-globe2"></i> <a href="{{ c.website_url }}" target="_blank" rel="noopener noreferrer">Official website</a></p>{% endif %}
+          {% if courses %}<p class="chip-row">{% for course in courses|slice:":4" %}<span class="chip">{{ course.name }}</span>{% endfor %}{% if courses|length > 4 %}<span class="chip">+{{ courses|length|add:"-4" }} more</span>{% endif %}</p>
+          {% elif c.programs_offered %}<p class="muted"><strong>Programs:</strong> {{ c.programs_offered }}</p>{% endif %}
+          <div class="actions">
+            <a class="btn btn-primary btn-sm" href="{% url 'center_detail' c.pk %}">View details</a>
+            {% if c.has_location %}<button class="btn btn-soft btn-sm" type="button" data-focus-center="{{ c.pk }}"><i class="bi bi-pin-map"></i> Show on map</button>{% endif %}
+          </div>
+        </div>
+      </article>
+      {% endwith %}
+      {% empty %}
+      <p class="empty">No training centers listed yet.</p>
+      {% endfor %}
+      <p class="empty" id="center-none" hidden>No training center matches your search.</p>
+    </div>
+    <div class="centers-map-wrap">
+      <div id="centers-map" class="leaflet-box" role="region" aria-label="Map of training centers"></div>
+      {% if not map_data %}<p class="muted small">No center has map coordinates yet.</p>{% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}
+{{ map_data|json_script:"centers-data" }}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+{% load static %}
+<script src="{% static 'js/centers-map.js' %}"></script>
+{% endblock %}

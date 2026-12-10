@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}{{ n.title }}{% endblock %}
+{% block content %}
+<div class="container narrow">
+  <p style="margin-top:1.5rem"><a href="{% url 'notifications' %}"><i class="bi bi-arrow-left"></i> All notifications</a></p>
+  <article class="card notif-full">
+    <div class="notif-full-head">
+      <span class="ico big"><i class="bi {{ n.icon }}"></i></span>
+      <div><span class="chip">{{ n.get_kind_display }}</span><h1>{{ n.title }}</h1>
+        <small class="muted"><i class="bi bi-clock"></i> {{ n.created_at|date:"F d, Y g:i A" }}</small></div>
+    </div>
+    {% if n.announcement %}
+      <p class="notif-message">{{ n.announcement.body|linebreaksbr }}</p>
+      <p class="muted small">Posted for {{ n.announcement.audience }}{% if n.announcement.author %} by {{ n.announcement.author.full_display_name }}{% endif %}{% if n.announcement.event_date %} &middot; Event date: {{ n.announcement.event_date|date:"M d, Y" }}{% endif %}</p>
+    {% else %}
+      <p class="notif-message">{{ n.message|linebreaksbr }}</p>
+    {% endif %}
+    <div class="actions">
+      {% if n.announcement %}<a class="btn btn-primary" href="{% url 'announcement_detail' n.announcement.pk %}"><i class="bi bi-megaphone"></i> View announcement{% if n.announcement.comments_enabled %} &amp; comments{% endif %}</a>{% endif %}
+      {% if n.course %}<a class="btn btn-primary" href="{% url 'course_detail' n.course.pk %}"><i class="bi bi-book"></i> View course information</a>{% endif %}
+      {% if n.kind == 'enrollment' %}<a class="btn btn-soft" href="{% url 'my_enrollment' %}"><i class="bi bi-clipboard-check"></i> My enrollments</a>{% endif %}
+      <form method="post" action="{% url 'notification_toggle' n.pk %}">{% csrf_token %}
+        <input type="hidden" name="read" value="0"><input type="hidden" name="next" value="{% url 'notifications' %}">
+        <button class="btn btn-outline" type="submit"><i class="bi bi-envelope"></i> Mark as unread</button></form>
+    </div>
+  </article>
+</div>
+{% endblock %}

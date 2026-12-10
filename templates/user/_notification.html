@@ -1,0 +1,15 @@
+<div class="notif {% if not n.is_read %}unread{% endif %}" data-notif>
+  <form class="notif-check" method="post" action="{% url 'notification_toggle' n.pk %}" data-notif-toggle>
+    {% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+    <label class="check-wrap" title="Mark as read / unread">
+      <input type="checkbox" name="read" value="1" {% if n.is_read %}checked{% endif %} aria-label="Mark &ldquo;{{ n.title }}&rdquo; as read">
+      <span class="box"><i class="bi bi-check-lg"></i></span>
+    </label>
+    <noscript><button class="btn btn-soft btn-sm" type="submit">{% if n.is_read %}Unread{% else %}Read{% endif %}</button></noscript>
+  </form>
+  <a class="notif-link" href="{% url 'notification_detail' n.pk %}">
+    <span class="ico"><i class="bi {{ n.icon }}"></i></span>
+    <span class="notif-main"><strong>{{ n.title }}</strong><span class="notif-text">{{ n.message|truncatechars:140 }}</span></span>
+    <time datetime="{{ n.created_at|date:'c' }}">{{ n.created_at|timesince }} ago</time>
+  </a>
+</div>

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Courses{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title">
+    <h1>Courses</h1>
+    <p class="muted">Browse TESDA qualifications offered in Lucena City.</p>
+  </div>
+  <form class="filters" method="get">
+    <input class="input" type="search" name="q" value="{{ q }}" placeholder="Search courses" aria-label="Search courses">
+    <select class="input select" name="category" aria-label="Category" onchange="this.form.submit()">
+      <option value="">All categories</option>
+      {% for cat in categories %}<option value="{{ cat.pk }}" {% if cat.pk|stringformat:"s" == category %}selected{% endif %}>{{ cat.name }}</option>{% endfor %}
+    </select>
+    <select class="input select" name="center" aria-label="Training center" onchange="this.form.submit()">
+      <option value="">All training centers</option>
+      {% for c in centers %}<option value="{{ c.pk }}" {% if c.pk|stringformat:"s" == center %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select>
+    <select class="input select" name="batch_status" aria-label="Batch status" onchange="this.form.submit()">
+      <option value="">Any batch status</option>
+      {% for value, label in status_choices %}<option value="{{ value }}" {% if value == batch_status %}selected{% endif %}>{{ label }} batches</option>{% endfor %}
+    </select>
+    <button class="btn btn-primary" type="submit">Search</button>
+    {% if q or category or center or batch_status %}<a class="btn btn-soft" href="{% url 'courses' %}">Reset</a>{% endif %}
+  </form>
+  <div class="grid-3">
+    {% for c in courses %}
+    <article class="card course-card">
+      {% if c.image %}<img class="course-img" src="{{ c.image.url }}" alt="{{ c.name }}" loading="lazy">{% else %}<div class="course-banner" style="--hue: {{ c.hue }}" aria-hidden="true"><i class="bi {{ c.icon }}"></i></div>{% endif %}
+      <div class="cat-tag">{{ c.category }}</div>
+      <h3>{{ c.name }}</h3>
+      <div class="meta"><span class="chip chip-nc">{{ c.nc_level }}</span><span>{{ c.duration_hours }} hrs</span></div>
+      <a class="btn btn-primary btn-sm" href="{% url 'course_detail' c.pk %}">View batches</a>
+    </article>
+    {% empty %}
+    <p class="empty">No courses match your search.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

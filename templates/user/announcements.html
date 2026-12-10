@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Announcements{% endblock %}
+{% block content %}
+<div class="container">
+  <div class="page-title"><h1>Announcements</h1><p class="muted">News and greetings from TESDA and your training center.</p></div>
+  <form method="post" class="panel center-pref" novalidate>
+    {% csrf_token %}
+    <label for="{{ center_form.center.id_for_label }}"><i class="bi bi-geo-alt"></i> {{ center_form.center.label }}</label>
+    {{ center_form.center }}
+    <button class="btn btn-soft btn-sm" type="submit">Save</button>
+    <small class="muted">You also receive posts from any center where you are enrolled.</small>
+  </form>
+  <div class="stack">
+    {% for a in page_obj %}
+    <article class="card announce">
+      <div class="announce-meta">
+        <span class="chip {% if a.kind == 'greeting' %}chip-active{% endif %}">{{ a.get_kind_display }}</span>
+        <span class="chip chip-nc"><i class="bi bi-geo-alt"></i> {{ a.audience }}</span>
+      </div>
+      <h3><a href="{% url 'announcement_detail' a.pk %}">{{ a.title }}</a></h3>
+      <p>{{ a.body|truncatechars:220 }}</p>
+      <small class="muted"><i class="bi bi-person"></i> {{ a.author.full_display_name|default:"TESDA" }} &middot; <i class="bi bi-calendar3"></i> {{ a.created_at|date:"M d, Y" }}{% if a.event_date %} &middot; Event: {{ a.event_date|date:"M d, Y" }}{% endif %}
+        {% if a.comments_enabled %}&middot; <i class="bi bi-chat-dots"></i> {{ a.comment_total }}{% endif %}</small>
+      <div class="actions"><a class="btn btn-soft btn-sm" href="{% url 'announcement_detail' a.pk %}">Read{% if a.comments_enabled %} &amp; comment{% endif %}</a></div>
+    </article>
+    {% empty %}<p class="empty">No announcements for you yet.</p>{% endfor %}
+  </div>
+  {% include 'partials/pager.html' %}
+</div>
+{% endblock %}
