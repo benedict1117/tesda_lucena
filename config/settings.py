@@ -115,3 +115,6 @@ DEFAULT_FROM_EMAIL = os.environ.get("DEFAULT_FROM_EMAIL", "TESDA Course Availabi
 SMS_BACKEND = os.environ.get("SMS_BACKEND", "console")
 SEMAPHORE_API_KEY = os.environ.get("SEMAPHORE_API_KEY", "")
 SEMAPHORE_SENDER = os.environ.get("SEMAPHORE_SENDER", "")
+
+
+# comment
